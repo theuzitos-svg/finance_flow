@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 160 10% 6%;
+    --foreground: 150 20% 92%;
+
+    --card: 160 8% 10%;
+    --card-foreground: 150 20% 92%;
+
+    --popover: 160 8% 12%;
+    --popover-foreground: 150 20% 92%;
+
+    --primary: 155 100% 50%;
+    --primary-foreground: 160 10% 6%;
+
+    --secondary: 160 6% 16%;
+    --secondary-foreground: 150 15% 75%;
+
+    --muted: 160 5% 14%;
+    --muted-foreground: 155 8% 50%;
+
+    --accent: 155 80% 40%;
+    --accent-foreground: 160 10% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 160 6% 18%;
+    --input: 160 6% 18%;
+    --ring: 155 100% 50%;
+
+    --radius: 0.75rem;
+
+    --chart-income: 155 100% 50%;
+    --chart-expense: 0 72% 51%;
+    --chart-investment: 200 80% 55%;
+
+    --success: 155 100% 50%;
+    --success-foreground: 160 10% 6%;
+    --warning: 40 95% 55%;
+    --warning-foreground: 160 10% 6%;
+
+    --sidebar-background: 160 8% 8%;
+    --sidebar-foreground: 150 20% 92%;
+    --sidebar-primary: 155 100% 50%;
+    --sidebar-primary-foreground: 160 10% 6%;
+    --sidebar-accent: 160 6% 16%;
+    --sidebar-accent-foreground: 150 20% 92%;
+    --sidebar-border: 160 6% 18%;
+    --sidebar-ring: 155 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glow-green {
+    box-shadow: 0 0 20px hsl(155 100% 50% / 0.15), 0 0 60px hsl(155 100% 50% / 0.05);
+  }
+
+  .glow-green-text {
+    text-shadow: 0 0 20px hsl(155 100% 50% / 0.4);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  .card-hover:hover {
+    box-shadow: 0 0 30px hsl(155 100% 50% / 0.1), 0 8px 32px hsl(0 0% 0% / 0.4);
+    transform: translateY(-2px);
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(155 100% 50% / 0.3), transparent, hsl(155 100% 50% / 0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
